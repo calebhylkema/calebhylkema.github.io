@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caleb Hylkema — Electrical Engineer</title>
+<title>Caleb Hylkema, Electrical Engineer</title>
 <meta name="description" content="Electrical engineering student at Cal Poly Pomona. PCB design, embedded firmware, RF, and vehicle electronics.">
 <style>
   :root { --ink:#1a1a1a; --muted:#595959; --rule:#dcdcdc; --link:#13417a; --bg:#fff; }
@@ -58,8 +58,8 @@
 </header>
 
 <p style="margin-top:26px">
-  I build hardware that has to work outside a lab &mdash; flight controllers, drive-by-wire vehicles,
-  RF receivers &mdash; along with the firmware and the test setups that prove they do. Most of my work
+  I build hardware that has to work outside a lab: flight controllers, drive-by-wire vehicles and RF
+  receivers, along with the firmware and the test setups that prove they do. Most of my work
   sits between the board and the system: schematic and layout in Altium, power and signal integrity,
   CAN/SPI/I&sup2;C/UART bring-up, sensor integration, and bench measurement against written requirements.
 </p>
@@ -68,7 +68,7 @@
 
 <div class="item">
   <h3>Switched-beam direction-finding receiver, 2.4&nbsp;GHz<span class="status">senior design</span></h3>
-  <p class="meta">Solo &middot; 2026&ndash;2027 &middot; Altium, MATLAB, STM32</p>
+  <p class="meta">Solo &middot; 2026 to 2027 &middot; Altium, MATLAB, STM32</p>
   <p>
     A three-board receiver that finds the bearing of a small drone's control link. Six air-gap patch
     antennas on a hex tower at 60&deg; spacing feed an SP6T switch and a low-noise front end into a
@@ -80,9 +80,9 @@
     <figcaption>RF front end: 50&nbsp;&Omega; controlled impedance across ten SMA transitions, six fan-out traces matched to &plusmn;0.5&nbsp;mm, via fencing, and an on-board THRU line for de-embedding the fixture.</figcaption>
   </figure>
   <p>
-    The antenna element simulates to 9.1&nbsp;dBi with a &minus;10&nbsp;dB band of 2.380&ndash;2.510&nbsp;GHz,
+    The antenna element simulates to 9.1&nbsp;dBi with a &minus;10&nbsp;dB band of 2.380-2.510&nbsp;GHz,
     covering the full ISM band at 97&nbsp;% radiation efficiency. I swept FR-4 dielectric constant from
-    4.1 to 4.7 and the air gap &plusmn;0.3&nbsp;mm; it stays below &minus;11&nbsp;dB at both band edges in
+    4.1 to 4.7 and the air gap by &plusmn;0.3&nbsp;mm; it stays below &minus;11&nbsp;dB at both band edges in
     every case, which is what makes the design manufacturable rather than just correct at nominal.
   </p>
   <figure>
@@ -93,12 +93,12 @@
 
 <div class="item">
   <h3>STM32H7 redundant-sensor flight controller</h3>
-  <p class="meta">Solo &middot; Sep&ndash;Nov 2026 &middot; Altium, STM32CubeMX &middot;
+  <p class="meta">Solo &middot; Sep to Nov 2026 &middot; Altium, STM32CubeMX &middot;
     <a href="https://github.com/calebhylkema/stm32h7-flight-controller">github.com/calebhylkema/stm32h7-flight-controller</a></p>
   <p>
     A 6-layer autopilot board, 70&times;45&nbsp;mm and 168 components, built on the STM32H743. Three IMUs
     from two vendors sit on independent SPI buses so the estimator can vote out a failed sensor and a
-    single shorted part cannot take down the rest. A 2S&ndash;6S ideal-diode front end feeds a two-stage
+    single shorted part cannot take down the rest. A 2S-6S ideal-diode front end feeds a two-stage
     buck chain, with the sensors on their own LDO rail to keep switching noise off them.
   </p>
   <figure>
@@ -106,7 +106,7 @@
   </figure>
   <p>
     Rebuilding the design-rule set against the fabricator's real capability exposed defects the default
-    rules had hidden &mdash; a power track routed through a ground via, eleven unrouted nets, and
+    rules had hidden: a power track routed through a ground via, eleven unrouted nets, and
     solder-mask slivers under the fab minimum. The board closed at zero violations with a complete
     manufacturing release. Designed and released; not yet fabricated.
   </p>
@@ -129,13 +129,13 @@
 </div>
 
 <div class="item">
-  <h3>car2 &mdash; four-node drive-by-wire vehicle</h3>
-  <p class="meta">Led the build &middot; Oct&ndash;Nov 2026 &middot; Teensy 4.1, CAN &middot;
+  <h3>car2, a four-node drive-by-wire vehicle</h3>
+  <p class="meta">Led the build &middot; Oct to Nov 2026 &middot; Teensy 4.1, CAN &middot;
     <a href="https://github.com/calebhylkema/car2_ws">github.com/calebhylkema/car2_ws</a></p>
   <p>
     A full-size electric vehicle converted to drive-by-wire on four Teensy 4.1 nodes over a 250&nbsp;kbit/s
-    CAN bus. I designed the electrical hardware, every actuator interface, the CAN protocol, and all four
-    nodes' firmware.
+    CAN bus. I designed the electrical hardware, every actuator interface and the CAN protocol, and I wrote
+    the firmware for all four nodes.
   </p>
   <p>
     Most of the engineering went into failing safe rather than going fast: a sequence number and CRC on
@@ -143,8 +143,12 @@
     brake to 500&nbsp;ms on the host link, normally-closed limit switches so a cut wire reads as a stop,
     and an interlock that keeps the vehicle from moving until steering has been referenced. 40 host tests
     and 14 firmware tests pass. The steering angle sensor is still unusable and loaded braking force is
-    still unmeasured &mdash; both are documented in the repository rather than papered over.
+    still unmeasured, and both are documented in the repository rather than papered over.
   </p>
+  <div class="two">
+    <figure><img src="img/car2.webp" alt="car2 drive-by-wire vehicle"></figure>
+    <figure><img src="img/car2-b.webp" alt="car2 actuator and wiring detail"></figure>
+  </div>
 </div>
 
 <div class="item">
@@ -160,7 +164,7 @@
 <h2>Experience</h2>
 
 <div class="job">
-  <h3>Southern California Edison &mdash; Distribution Field Engineering Intern</h3>
+  <h3>Southern California Edison, Distribution Field Engineering Intern</h3>
   <p class="meta">Wildomar, CA &middot; Summer 2026</p>
   <p>
     I ran a two-stage arc-flash study on a looped 33&nbsp;kV circuit between two substations. Because the
@@ -169,7 +173,7 @@
     coordinated relays across three manufacturers to get clearing times of 0.232&nbsp;s and 0.521&nbsp;s.
   </p>
   <p>
-    The device that should have tripped first turned out to be out of service &mdash; I verified that in
+    The device that should have tripped first turned out to be out of service. I verified that in
     ASPEN OneLiner and with the protection group rather than trusting the model, which changed which
     devices clear the fault. Since IEEE 1584 is only validated to 15&nbsp;kV, I used the Lee method,
     summing 2.66 and 3.06 to 5.72&nbsp;cal/cm&sup2; and specifying 8&nbsp;cal arc-rated PPE. Presented at
@@ -179,19 +183,22 @@
 </div>
 
 <div class="job">
-  <h3>Autonomous Vehicle Laboratory, Cal Poly Pomona &mdash; Research Assistant</h3>
-  <p class="meta">Aug 2025 &ndash; present</p>
+  <h3>Autonomous Vehicle Laboratory, Cal Poly Pomona, Research Assistant</h3>
+  <p class="meta">Aug 2025 to present</p>
   <ul>
     <li>Wired and brought up differential-drive and Ackermann platforms end to end: CAN bus, motor controllers, sensor integration, power distribution, and every soldered connection.</li>
     <li>Built and tuned ROS&nbsp;2 Nav2 stacks (Smac Planner 2D, MPPI) for a UGV entered in IGVC 2026, and compared MPC, Pure Pursuit and DWA across both platforms.</li>
-    <li>Led the CARL drive-by-wire go-kart build &mdash; an STM32 master with Teensy nodes over CAN, bridged to ROS&nbsp;2 on a Jetson.</li>
+    <li>Led the CARL drive-by-wire go-kart build: an STM32 master with Teensy nodes over CAN, bridged to ROS&nbsp;2 on a Jetson.</li>
   </ul>
-  <figure><img src="img/avl-car2.webp" alt="AVL vehicle platform"></figure>
+  <div class="two">
+    <figure><img src="img/avl-marvin.webp" alt="IGVC robot platform with Velodyne lidar"></figure>
+    <figure><img src="img/avl-field.webp" alt="Robot under test on the course"></figure>
+  </div>
 </div>
 
 <div class="job">
-  <h3>Northrop Grumman Collaboration Project &mdash; UGV Software Integration Lead</h3>
-  <p class="meta">Jan 2026 &ndash; present</p>
+  <h3>Northrop Grumman Collaboration Project, UGV Software Integration Lead</h3>
+  <p class="meta">Jan 2026 to present</p>
   <p>
     Integrated an Xsens MTi-680G GNSS/INS with NTRIP RTK corrections on an NVIDIA Jetson running ROS&nbsp;2,
     and wrote the odometry node that converts raw IMU and GNSS data into telemetry streamed to a ground
@@ -200,11 +207,16 @@
 </div>
 
 <div class="job">
-  <h3>Pegasus Disaster Response (Lockheed Martin&ndash;sponsored) &mdash; Autonomy Team</h3>
-  <p class="meta">Dec 2025 &ndash; present</p>
+  <h3>Pegasus Disaster Response (Lockheed Martin sponsored), Autonomy Team</h3>
+  <p class="meta">Dec 2025 to present</p>
   <p>
-    On a 15&nbsp;ft eVTOL aircraft, I wrote the D* Lite replanner and the MPC trajectory-tracking nodes,
-    and worked on the SLAM test cart. The stack runs end to end in simulation.
+    On a 15&nbsp;ft eVTOL aircraft, I wrote the D* Lite replanner and the MPC trajectory-tracking nodes.
+    The stack runs end to end in simulation.
+  </p>
+  <p>
+    I also designed the SLAM test cart used to collect and validate mapping data on the ground: a
+    ZED&nbsp;X depth camera and a Velodyne VLP lidar fused together and processed on a Jetson, which let
+    the team develop and check the mapping stack without flying the aircraft.
   </p>
   <figure><img src="img/pegasus.webp" alt="Pegasus eVTOL project"></figure>
 </div>
